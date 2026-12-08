@@ -87,6 +87,7 @@ const UpdateSubCategory = ({
       setLoading(true);
 
       const res = await axiosInstance.put(`updateSubCategoriesById/${tableRowData.id}`, subCategoryBody);
+      console.log("Res ==> ", res);
 
       // if (res.data.status === 1) {
       //   console.log("Res ==> ", res.data);
@@ -152,6 +153,12 @@ const UpdateSubCategory = ({
         setStatus("");
         setCategoryId("");
         setImage(null);
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
+        });
       }
     } catch (error) {
       console.log("Update Category Error:", error);

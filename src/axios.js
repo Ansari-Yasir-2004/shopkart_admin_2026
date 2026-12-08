@@ -29,13 +29,6 @@ axiosInstance.interceptors.response.use(
     return res;
   },
   (error) => {
-    const errorMsg = error?.message || "An error occurred";
-    Swal.fire({
-      title: errorMsg,
-      icon: "error",
-      text: error?.response?.data?.message || "",
-    });
-
     if (error.response?.status === 401 || error.response?.status === 403) {
       Swal.fire({
         title: "Session Expired",
@@ -47,6 +40,13 @@ axiosInstance.interceptors.response.use(
           store.dispatch(logoutUser());
           window.location.href = "/login";
         }
+      });
+    } else {
+      const errorMsg = error?.message || "An error occurred";
+      Swal.fire({
+        title: errorMsg,
+        icon: "error",
+        text: error?.response?.data?.message || "",
       });
     }
   },

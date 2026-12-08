@@ -46,6 +46,7 @@ const AddSubCategory = ({
       setLoading(true);
 
       const res = await axiosInstance.post("addSubCategories", subCategoryBody);
+      console.log("Res ==> ", res);
 
       // if (res.data.status === 1) {
       //   handleCloseSubCategories();
@@ -109,6 +110,12 @@ const AddSubCategory = ({
         setStatus("");
         setCategoryId("");
         setImage(null); // important
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
+        });
       }
     } catch (error) {
       console.log("Add SubCategory Error:", error);

@@ -47,6 +47,7 @@ const UpdateContactUs = ({
           status,
         },
       );
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         handleCloseContactUs();
@@ -56,12 +57,19 @@ const UpdateContactUs = ({
           title: res.data.message,
           icon: "success",
         });
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
+        });
       }
     } catch (error) {
-      Swal.fire({
-        title: error?.response?.data?.message || "Error",
-        icon: "error",
-      });
+      console.log("Update Contact Us Error:", error);
+      // Swal.fire({
+      //   title: error?.response?.data?.message || "Error",
+      //   icon: "error",
+      // });
     } finally {
       setLoading(false);
     }

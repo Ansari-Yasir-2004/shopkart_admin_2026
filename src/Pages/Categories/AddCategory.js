@@ -41,9 +41,9 @@ const AddCategory = ({
       setLoading(true);
 
       const res = await axiosInstance.post("addCategories", categoryBody);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
-
         const categoryId = res.data.data.id;
 
         // IMAGE UPLOAD (Only If Image is selected)
@@ -78,6 +78,12 @@ const AddCategory = ({
         setPosition("");
         setStatus("");
         setImage(null);
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
+        });
       }
     } catch (error) {
       console.log("Add Category Error:", error);

@@ -41,6 +41,7 @@ const AddAppBanner = ({
       setLoading(true);
 
       const res = await axiosInstance.post("addAppBanners", appBannerBody);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         const bannerId = res.data.data;
@@ -83,8 +84,9 @@ const AddAppBanner = ({
         setStatus("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {

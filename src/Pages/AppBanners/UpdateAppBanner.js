@@ -79,10 +79,9 @@ const UpdateAppBanner = ({
       setLoading(true);
 
       const res = await axiosInstance.put(`updateAppBannersById/${tableRowData.id}`, appBannerBody);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
-        console.log("Res ==> ", res.data);
-
         if (image) {
           handleUploadImage(res.data.data.id);
         }
@@ -105,8 +104,9 @@ const UpdateAppBanner = ({
         setStatus("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {

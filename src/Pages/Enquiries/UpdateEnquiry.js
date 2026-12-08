@@ -28,7 +28,7 @@ const UpdateEnquirie = ({
       setEmail(tableRowData.email || "");
       setNumber(tableRowData.number || "");
       setDescription(tableRowData.description || "");
-     setStatus(tableRowData.status || "PENDING");
+      setStatus(tableRowData.status || "PENDING");
     }
   }, [tableRowData]);
 
@@ -67,14 +67,20 @@ const UpdateEnquirie = ({
             icon: "success",
           });
         }, 300);
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
+        });
       }
     } catch (error) {
-      console.log("FULL ERROR =>", error.response?.data || error);
-
-      Swal.fire({
-        title: "Something went wrong",
-        icon: "error",
-      });
+      console.log("Update Enquiries Error:", error);
+      // Swal.fire({
+      //   title: error?.message || "An error occurred",
+      //   icon: "error",
+      //   text: error?.response?.data?.message || "",
+      // });
     } finally {
       setLoading(false);
     }
@@ -142,7 +148,7 @@ const UpdateEnquirie = ({
           </Form.Group>
 
           {/* Status */}
-           <Form.Group>
+          <Form.Group>
             <Form.Label>Status</Form.Label>
             <Form.Select
               value={status}

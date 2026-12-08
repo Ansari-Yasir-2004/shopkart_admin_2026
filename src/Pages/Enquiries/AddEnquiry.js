@@ -44,7 +44,7 @@ const AddEnquiries = ({
       setLoading(true);
 
       const res = await axiosInstance.post("addEnquiries", enquiryBody);
-      console.log(res);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         handleCloseEnquiries();
@@ -67,8 +67,9 @@ const AddEnquiries = ({
         // setStatus("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {

@@ -36,6 +36,7 @@ const AddUser = ({ showUsers, handleCloseUsers, setUpdatedUsersTable }) => {
       setLoading(true);
 
       const res = await axiosInstance.post("addUsers", UserBody);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         handleCloseUsers();
@@ -57,8 +58,9 @@ const AddUser = ({ showUsers, handleCloseUsers, setUpdatedUsersTable }) => {
         // setAddress("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {
