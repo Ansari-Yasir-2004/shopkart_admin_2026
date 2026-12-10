@@ -79,6 +79,7 @@ const UpdateCategory = ({
       setLoading(true);
 
       const res = await axiosInstance.put(`updateCategoriesById/${tableRowData.id}`, categoryBody);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         console.log("Res ==> ", res.data);
@@ -105,8 +106,9 @@ const UpdateCategory = ({
         setStatus("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {

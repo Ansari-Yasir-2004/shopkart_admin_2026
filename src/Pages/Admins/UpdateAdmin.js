@@ -56,9 +56,8 @@ const UpdateAdmin = ({
     try {
       setLoading(true);
 
-      const res = await axiosInstance.put(
-        `updateAdminsById/${tableRowData.id}`, adminBody);
-      console.log("admin res =>", res)
+      const res = await axiosInstance.put(`updateAdminsById/${tableRowData.id}`, adminBody);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         handleCloseAdmins();
@@ -80,17 +79,18 @@ const UpdateAdmin = ({
         setAddress("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {
-      console.log("Add Admin Error:", error);
-      Swal.fire({
-        title: error?.message || "An error occurred",
-        icon: "error",
-        text: error?.response?.data?.message || "",
-      });
+      console.log("Update Admin Error:", error);
+      // Swal.fire({
+      //   title: error?.message || "An error occurred",
+      //   icon: "error",
+      //   text: error?.response?.data?.message || "",
+      // });
     } finally {
       setLoading(false);
     }

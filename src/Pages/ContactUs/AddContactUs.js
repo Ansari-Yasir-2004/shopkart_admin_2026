@@ -44,7 +44,7 @@ const AddContactUs = ({
       setLoading(true);
 
       const res = await axiosInstance.post("addContactUs", contactUsBody);
-      console.log(res);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         handleCloseContactUs();
@@ -67,12 +67,13 @@ const AddContactUs = ({
         // setStatus("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {
-      console.log("Add ContactUs Error:", error);
+      console.log("Add Contact Us Error:", error);
       // Swal.fire({
       //   title: error?.message || "An error occurred",
       //   icon: "error",

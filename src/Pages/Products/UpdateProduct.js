@@ -109,6 +109,7 @@ const UpdateProduct = ({
       setLoading(true);
 
       const res = await axiosInstance.put(`updateProductsById/${tableRowData.id}`, productBody);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         if (images.length > 0) {
@@ -141,8 +142,9 @@ const UpdateProduct = ({
         setIsNewArrival("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {

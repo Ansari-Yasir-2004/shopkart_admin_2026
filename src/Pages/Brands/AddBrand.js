@@ -25,25 +25,27 @@ const AddBrand = ({ showBrands, handleCloseBrands, setUpdatedBrandsTable }) => {
       setLoading(true);
 
       const res = await axiosInstance.post("addBrands", brandBody);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         handleCloseBrands();
-        
+
         Swal.fire({
           title: res.data.message,
           icon: "success",
           timer: 1200,
           showConfirmButton: false
         });
-        
+
         setUpdatedBrandsTable(res.data.data);
-        
+
         setBrandName("");
         setStatus("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {

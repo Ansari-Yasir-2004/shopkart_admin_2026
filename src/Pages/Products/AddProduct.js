@@ -77,6 +77,7 @@ const AddProduct = ({
       setLoading(true);
 
       const res = await axiosInstance.post("addProducts", productBody);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         handleCloseProducts();
@@ -105,8 +106,9 @@ const AddProduct = ({
         setIsNewArrival("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {

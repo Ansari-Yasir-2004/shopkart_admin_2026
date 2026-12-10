@@ -54,8 +54,8 @@ const UpdateProductSpecification = ({
     try {
       setLoading(true);
 
-      const res = await axiosInstance.put(
-        `updateProductSpecificationsById/${tableRowData.id}`, productSpecificationBody);
+      const res = await axiosInstance.put(`updateProductSpecificationsById/${tableRowData.id}`, productSpecificationBody);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         handleCloseProductSpecification();
@@ -77,8 +77,9 @@ const UpdateProductSpecification = ({
         setStatus("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {

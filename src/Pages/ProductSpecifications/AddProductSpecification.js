@@ -43,6 +43,7 @@ const AddProductSpecification = ({
       setLoading(true);
 
       const res = await axiosInstance.post("addProductSpecifications", productSpecificationBody);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         handleCloseProductSpecification();
@@ -64,8 +65,9 @@ const AddProductSpecification = ({
         setStatus("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {

@@ -36,6 +36,7 @@ const AddAdmin = ({ showAdmins, handleCloseAdmins, setUpdatedAdminsTable }) => {
       setLoading(true);
 
       const res = await axiosInstance.post("addAdmins", adminBody);
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         handleCloseAdmins();
@@ -57,8 +58,9 @@ const AddAdmin = ({ showAdmins, handleCloseAdmins, setUpdatedAdminsTable }) => {
         setAddress("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {

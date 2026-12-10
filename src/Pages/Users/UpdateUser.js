@@ -269,7 +269,7 @@ const UpdateUser = ({
       setLoading(true);
 
       const res = await axiosInstance.put(`updateUsersById/${tableRowData.id}`, UserBody);
-      console.log("User res =>", res)
+      console.log("Res ==> ", res);
 
       if (res.data.status === 1) {
         handleCloseUsers();
@@ -291,8 +291,9 @@ const UpdateUser = ({
         // setAddress("");
       } else {
         Swal.fire({
-          title: "An error occurred",
           icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something thing wents wrong",
         });
       }
     } catch (error) {
