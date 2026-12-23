@@ -25,14 +25,14 @@ const LoginPage = () => {
       return;
     }
 
-    setLoading(true);
-
     try {
-      const res = await axiosInstance.post("loginAdmins", {
+      setLoading(true);
+
+      const res = await axiosInstance.post("/loginAdmins", {
         number,
         password,
       });
-      console.log(res);
+      console.log("Res ==> ", res);
 
       if (res && res.status === 200) {
 
@@ -65,17 +65,20 @@ const LoginPage = () => {
 
         setNumber("");
         setPassword("");
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "An error occurred",
+          text: res?.data?.message?.message || res?.data?.message || "Something wents wrong",
+        });
       }
     } catch (error) {
-      const errorMsg =
-        error?.response?.data?.message ||
-        error?.response?.data?.error ||
-        "Invalid number and password";
-
-      Swal.fire({
-        title: errorMsg,
-        icon: "error",
-      });
+      console.log("Login Error:", error);
+      // Swal.fire({
+      //   title: error?.message || "An error occurred",
+      //   icon: "error",
+      //   text: error?.response?.data?.message || "",
+      // });
     } finally {
       setLoading(false);
     }
